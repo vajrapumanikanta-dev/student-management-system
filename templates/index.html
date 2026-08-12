@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <h1>Student Management System</h1>
+            <p>Manage students with add, search, highest marks, average, and sort features.</p>
+        </header>
+
+        {% if message %}
+        <div class="notice">{{ message }}</div>
+        {% endif %}
+
+        <div class="grid">
+            <section class="card">
+                <h2>Add Student</h2>
+                <form action="{{ url_for('add_student') }}" method="post">
+                    <label for="id">Student ID</label>
+                    <input type="number" name="id" id="id" placeholder="101" required />
+
+                    <label for="name">Name</label>
+                    <input type="text" name="name" id="name" placeholder="Rahul" required />
+
+                    <label for="marks">Marks</label>
+                    <input type="number" name="marks" id="marks" placeholder="90" required />
+
+                    <button type="submit">Add</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Search Student</h2>
+                <form action="{{ url_for('search_student') }}" method="get">
+                    <label for="search_id">Student ID</label>
+                    <input type="number" name="search_id" id="search_id" placeholder="102" required />
+                    <button type="submit">Search</button>
+                </form>
+            </section>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('highest_marks') }}" class="button">Highest Marks</a>
+            <a href="{{ url_for('average_marks') }}" class="button">Average Marks</a>
+            <a href="{{ url_for('sort_by_marks') }}" class="button">Sort by Marks</a>
+            <a href="{{ url_for('index') }}" class="button secondary">Show All</a>
+        </div>
+
+        <section class="table-card">
+            <h2>Students</h2>
+            {% if students %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.id }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.marks }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty">No students to display.</p>
+            {% endif %}
+        </section>
+
+        <footer>
+            <p>Keep the web app open to use the in-memory student list. Refresh loses added data.</p>
+        </footer>
+    </div>
+</body>
+</html>
